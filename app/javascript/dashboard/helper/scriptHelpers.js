@@ -1,17 +1,21 @@
 import {
   ANALYTICS_IDENTITY,
+  ANALYTICS_RESET,
   CHATWOOT_RESET,
   CHATWOOT_SET_USER,
 } from '../constants/appEvents';
 import AnalyticsHelper from './AnalyticsHelper';
+import { initializePendo, clearPendoSession } from './pendoHelper';
 import DashboardAudioNotificationHelper from './AudioAlerts/DashboardAudioNotificationHelper';
 import { emitter } from 'shared/helpers/mitt';
 
 export const initializeAnalyticsEvents = () => {
   AnalyticsHelper.init();
+  initializePendo();
   emitter.on(ANALYTICS_IDENTITY, ({ user }) => {
     AnalyticsHelper.identify(user);
   });
+  emitter.on(ANALYTICS_RESET, clearPendoSession);
 };
 
 export const initializeAudioAlerts = user => {
